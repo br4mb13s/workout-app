@@ -379,7 +379,7 @@
 </div>
 <script>
 const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const CATS = ['Barbell','Dumbbell','Machine','Bar','Bag','Other'];
+const CATS = ['Barbell','Dumbbell','Machine','Bar','Bag','Core','Other'];
 const ARC_LEN = 2 * Math.PI * 50;
 
 const DEFAULT_EXERCISES = [
@@ -398,16 +398,20 @@ const DEFAULT_EXERCISES = [
   {id:'e25',name:'Pull Ups',cat:'Bar'},{id:'e26',name:'Dips',cat:'Bar'},
   {id:'e27',name:'Taekwondo Kick Session',cat:'Bag'},{id:'e28',name:'Heavy Bag Rounds',cat:'Bag'},
   {id:'e29',name:'Pad Work',cat:'Bag'},
+  {id:'e30',name:'Face Pull',cat:'Machine'},{id:'e31',name:'Hip Thrust',cat:'Barbell'},
+  {id:'e32',name:'Calf Raise',cat:'Machine'},{id:'e33',name:'Hanging Leg Raise',cat:'Core'},
+  {id:'e34',name:'Incline Dumbbell Press',cat:'Dumbbell'},{id:'e35',name:'Hammer Curl',cat:'Dumbbell'},
 ];
 
 const DEFAULT_GROUPS = [
   { id:'g-bench', name:'Bench Day', exercises:[
     {exId:'e4', targetSets:5,targetReps:5, targetWeight:70, restSeconds:180},
-    {exId:'e10',targetSets:3,targetReps:10,targetWeight:22, restSeconds:90},
+    {exId:'e34',targetSets:3,targetReps:10,targetWeight:20, restSeconds:90},
+    {exId:'e10',targetSets:4,targetReps:10,targetWeight:22, restSeconds:90},
     {exId:'e15',targetSets:3,targetReps:12,targetWeight:12, restSeconds:90},
     {exId:'e22',targetSets:3,targetReps:12,targetWeight:20, restSeconds:60},
     {exId:'e11',targetSets:3,targetReps:12,targetWeight:12, restSeconds:60},
-    {exId:'e9', targetSets:3,targetReps:10,targetWeight:20, restSeconds:90},
+    {exId:'e33',targetSets:3,targetReps:12,targetWeight:null,restSeconds:60},
   ]},
   { id:'g-squat', name:'Back Squat Day', exercises:[
     {exId:'e1', targetSets:5,targetReps:5, targetWeight:60, restSeconds:240},
@@ -415,26 +419,28 @@ const DEFAULT_GROUPS = [
     {exId:'e16',targetSets:3,targetReps:10,targetWeight:80, restSeconds:90},
     {exId:'e20',targetSets:3,targetReps:12,targetWeight:30, restSeconds:60},
     {exId:'e13',targetSets:3,targetReps:12,targetWeight:20, restSeconds:60},
+    {exId:'e32',targetSets:4,targetReps:12,targetWeight:40, restSeconds:45},
   ]},
   { id:'g-chinup', name:'Chin Up Day', exercises:[
     {exId:'e24',targetSets:4,targetReps:8, targetWeight:null,restSeconds:120},
-    {exId:'e17',targetSets:3,targetReps:10,targetWeight:40, restSeconds:90},
+    {exId:'e17',targetSets:4,targetReps:10,targetWeight:40, restSeconds:90},
     {exId:'e6', targetSets:3,targetReps:8, targetWeight:50, restSeconds:120},
     {exId:'e18',targetSets:3,targetReps:12,targetWeight:40, restSeconds:90},
-    {exId:'e11',targetSets:3,targetReps:12,targetWeight:12, restSeconds:60},
+    {exId:'e35',targetSets:3,targetReps:12,targetWeight:12, restSeconds:60},
     {exId:'e12',targetSets:3,targetReps:12,targetWeight:8,  restSeconds:60},
   ]},
   { id:'g-deadlift', name:'Deadlift Day', exercises:[
     {exId:'e3', targetSets:3,targetReps:5, targetWeight:80, restSeconds:300},
-    {exId:'e7', targetSets:3,targetReps:8, targetWeight:50, restSeconds:120},
     {exId:'e6', targetSets:3,targetReps:8, targetWeight:50, restSeconds:120},
     {exId:'e18',targetSets:3,targetReps:12,targetWeight:40, restSeconds:90},
     {exId:'e5', targetSets:3,targetReps:8, targetWeight:40, restSeconds:90},
+    {exId:'e30',targetSets:3,targetReps:15,targetWeight:15, restSeconds:45},
+    {exId:'e33',targetSets:3,targetReps:12,targetWeight:null,restSeconds:60},
   ]},
   { id:'g-frontsquat', name:'Front Squat Day', exercises:[
     {exId:'e2', targetSets:4,targetReps:4, targetWeight:50, restSeconds:240},
+    {exId:'e31',targetSets:3,targetReps:10,targetWeight:60, restSeconds:90},
     {exId:'e21',targetSets:3,targetReps:12,targetWeight:30, restSeconds:60},
-    {exId:'e16',targetSets:3,targetReps:10,targetWeight:80, restSeconds:90},
     {exId:'e14',targetSets:3,targetReps:10,targetWeight:16, restSeconds:60},
     {exId:'e26',targetSets:3,targetReps:10,targetWeight:null,restSeconds:90},
   ]},
@@ -445,7 +451,7 @@ const DEFAULT_GROUPS = [
   ]},
 ];
 
-const DEFAULT_SCHEDULE = {0:null,1:'g-bench',2:'g-squat',3:null,4:'g-deadlift',5:'g-tkd',6:null};
+const DEFAULT_SCHEDULE = {0:null,1:'g-bench',2:'g-squat',3:'g-chinup',4:'g-deadlift',5:'g-tkd',6:null};
 
 // ── Profiles ──────────────────────────────────────────────────────────────────
 function initProfiles() {
