@@ -164,6 +164,22 @@
 
     .vol-chart-wrap { background: var(--card); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; border: 1px solid var(--border); }
     .vol-chart-title { font-size: .62rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+    .strength-select { width: 100%; margin-bottom: 12px; padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card2); color: var(--text); font-family: inherit; font-weight: 700; font-size: .82rem; }
+    .strength-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .strength-cur { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 2rem; color: var(--text); line-height: 1; }
+    .strength-unit { font-size: .5em; color: var(--muted); font-style: normal; }
+    .strength-delta { font-size: .78rem; font-weight: 700; }
+    .strength-delta.up { color: var(--green); }
+    .strength-delta.down { color: var(--red); }
+    .deload-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-top: 14px; }
+    .deload-title { font-weight: 700; font-size: .95rem; }
+    .deload-sub { font-size: .74rem; color: var(--muted); margin-top: 2px; }
+    .toggle-switch { flex-shrink: 0; width: 48px; height: 28px; border-radius: 999px; border: none; background: var(--border); position: relative; cursor: pointer; touch-action: manipulation; transition: background .2s; }
+    .toggle-switch.on { background: var(--accent); }
+    .toggle-knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+    .toggle-switch.on .toggle-knob { transform: translateX(20px); }
+    .deload-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(160,120,0,.12); border: 1px solid rgba(160,120,0,.3); color: var(--gold); border-radius: 12px; padding: 10px 14px; font-size: .82rem; font-weight: 700; margin-bottom: 12px; }
+    .deload-banner button { background: var(--gold); color: #fff; border: none; border-radius: 8px; padding: 5px 12px; font-weight: 700; font-size: .76rem; cursor: pointer; touch-action: manipulation; font-family: inherit; }
 
     .lib-tabs { display: flex; background: var(--card2); border-radius: 12px; padding: 4px; margin-bottom: 16px; border: 1px solid var(--border); gap: 4px; }
     .lib-tab { flex: 1; text-align: center; padding: 8px; font-size: .82rem; font-weight: 700; border-radius: 9px; cursor: pointer; color: var(--muted); touch-action: manipulation; border: none; background: none; font-family: inherit; transition: all .15s; }
@@ -666,6 +682,16 @@ function applyProgression(exId){
   saveDB(); renderToday();
 }
 
+// ── Estimated 1RM (Epley) ─────────────────────────────────────────────────────
+function est1RM(st){ return (st&&st.w!=null&&st.w>0) ? st.w*(1+st.r/30) : 0; }
+function bestE1RM(sess,exId){ return Math.max(0,...(sess.sets[exId]||[]).map(est1RM)); }
+
+// ── Deload week ───────────────────────────────────────────────────────────────
+function roundStep(x){ return Math.round(x/2.5)*2.5; }
+function deloadOn(){ return !!db.deload; }
+function dispWeight(w){ return (deloadOn()&&w!=null) ? roundStep(w*0.9) : w; }
+function toggleDeload(){ db.deload=!db.deload; saveDB(); renderToday(); renderWeek(); }
+
 // ── Timer ─────────────────────────────────────────────────────────────────────
 let timerDur=90,timerRem=90,timerIv=null,timerOn=false,elapsedIv=null;
 
@@ -805,6 +831,7 @@ function renderToday() {
   updateTimerUI();
 
   let html=renderTodayActivity(todayDone);
+  if(deloadOn()) html+=`<div class="deload-banner"><span>🪶 Deload week — targets reduced 10%</span><button onclick="toggleDeload()">End</button></div>`;
 
   if(!session){
     const scheduled=scheduledId?getGroup(scheduledId):null;
@@ -834,13 +861,13 @@ function renderToday() {
     const restLabel=restSecs>=60?Math.floor(restSecs/60)+'m'+(restSecs%60?restSecs%60+'s':''):restSecs+'s';
 
     let tgtStr='';
-    if(cfg.targetSets){tgtStr=`${cfg.targetSets} × ${cfg.targetReps}`;tgtStr+=cfg.targetWeight!=null?` @ ${cfg.targetWeight}kg`:' BW';}
+    if(cfg.targetSets){tgtStr=`${cfg.targetSets} × ${cfg.targetReps}`;tgtStr+=cfg.targetWeight!=null?` @ ${dispWeight(cfg.targetWeight)}kg`:' BW';}
 
     const prev=getPrevBest(cfg.exId);
     const prevHtml=prev?`<div class="prev-best">Last (${fmtDate(prev.date)}): <strong>${(prev.sets[cfg.exId]||[]).map(fmtSet).join(' · ')}</strong></div>`:'';
 
     const pb=getPB(cfg.exId);
-    const canProgress=earnedProgression(cfg);
+    const canProgress=earnedProgression(cfg)&&!deloadOn();
     const showPlate=ex.cat==='Barbell';
 
     const slots=tgt?tgt:done+1;
@@ -857,7 +884,7 @@ function renderToday() {
       ${prevHtml}
       <div class="set-toggles">${togglesHtml}</div>
       <div class="log-row">
-        <input type="number" id="w-${cfg.exId}" placeholder="${isBW?'BW':cfg.targetWeight}" min="0" step="2.5" value="${cfg.targetWeight!=null?cfg.targetWeight:''}"/>
+        <input type="number" id="w-${cfg.exId}" placeholder="${isBW?'BW':dispWeight(cfg.targetWeight)}" min="0" step="2.5" value="${cfg.targetWeight!=null?dispWeight(cfg.targetWeight):''}"/>
         <span class="log-sep">×</span>
         <input type="number" id="r-${cfg.exId}" placeholder="${cfg.targetReps||'reps'}" min="1" step="1" value="${cfg.targetReps||''}"/>
         ${showPlate?`<button class="plate-btn" onclick="openPlateCalcFor('${cfg.exId}')" title="Plate calculator">🧮</button>`:''}
@@ -946,7 +973,7 @@ function refreshCard(exId){
 // ── WEEK ──────────────────────────────────────────────────────────────────────
 function renderWeek(){
   const dow=todayDow();
-  document.getElementById('weekContent').innerHTML=DAYS.map((day,i)=>{
+  const days=DAYS.map((day,i)=>{
     const g=db.schedule[i]?getGroup(db.schedule[i]):null;
     return `<div class="day-row${i===dow?' today':''}" onclick="openGroupPicker('week-${i}')">
       <div class="day-name-wrap"><div class="day-name">${day}</div>${i===dow?'<div class="today-badge">Today</div>':''}</div>
@@ -954,9 +981,52 @@ function renderWeek(){
       <div class="day-chevron">›</div>
     </div>`;
   }).join('');
+  const deload=`<div class="deload-row">
+    <div><div class="deload-title">Deload week</div><div class="deload-sub">Show all targets at 90% for recovery</div></div>
+    <button class="toggle-switch${deloadOn()?' on':''}" onclick="toggleDeload()" aria-label="Toggle deload week"><span class="toggle-knob"></span></button>
+  </div>`;
+  document.getElementById('weekContent').innerHTML=days+deload;
 }
 
 // ── HISTORY ───────────────────────────────────────────────────────────────────
+let strengthExId=null;
+function weightedExIds(){
+  const ids=new Set();
+  db.sessions.filter(s=>s.finished).forEach(s=>Object.entries(s.sets).forEach(([exId,sets])=>{
+    if(sets.some(st=>st.w!=null&&st.w>0)) ids.add(exId);
+  }));
+  return [...ids].filter(id=>getEx(id));
+}
+function renderStrengthChart(){
+  const ids=weightedExIds();
+  if(!ids.length) return '';
+  if(!strengthExId||!ids.includes(strengthExId)){
+    strengthExId=ids.map(id=>({id,n:db.sessions.filter(s=>s.finished&&bestE1RM(s,id)>0).length}))
+      .sort((a,b)=>b.n-a.n)[0].id;
+  }
+  const options=ids.map(id=>`<option value="${id}"${id===strengthExId?' selected':''}>${getEx(id).name}</option>`).join('');
+  const selector=`<select class="strength-select" onchange="strengthExId=this.value;renderHistory()">${options}</select>`;
+  const pts=db.sessions.filter(s=>s.finished&&bestE1RM(s,strengthExId)>0)
+    .map(s=>({date:s.date,v:Math.round(bestE1RM(s,strengthExId))}))
+    .sort((a,b)=>a.date<b.date?-1:1);
+  if(!pts.length) return `<div class="vol-chart-wrap"><div class="vol-chart-title">Estimated 1RM</div>${selector}<div class="plate-msg">No weighted sets yet.</div></div>`;
+  const W=280,H=70,PAD=8;
+  const vals=pts.map(p=>p.v),min=Math.min(...vals),max=Math.max(...vals),range=(max-min)||1;
+  const xStep=pts.length>1?(W-PAD*2)/(pts.length-1):0;
+  const xy=pts.map((p,i)=>({x:PAD+i*xStep,y:PAD+(H-PAD*2)*(1-(p.v-min)/range),v:p.v}));
+  const line=xy.map((p,i)=>`${i?'L':'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const dots=xy.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.5" fill="var(--accent)"/>`).join('');
+  const delta=pts[pts.length-1].v-pts[0].v;
+  const deltaStr=pts.length>1?`<span class="strength-delta ${delta>=0?'up':'down'}">${delta>=0?'▲':'▼'} ${Math.abs(delta)}kg</span>`:'';
+  return `<div class="vol-chart-wrap">
+    <div class="vol-chart-title">Estimated 1RM — Epley formula</div>
+    ${selector}
+    <div class="strength-head"><span class="strength-cur">${pts[pts.length-1].v}<span class="strength-unit"> kg</span></span> ${deltaStr}</div>
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;overflow:visible">
+      <path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${dots}
+    </svg>
+  </div>`;
+}
 function renderVolumeChart(){
   const now=new Date();
   const mo=now.getDay()===0?6:now.getDay()-1;
@@ -1004,7 +1074,7 @@ function renderHistory(){
       <div class="session-body">${exRows||'<span style="color:var(--muted);font-size:.8rem">No sets logged</span>'}${s.notes?`<div class="session-note">"${s.notes}"</div>`:''}</div>
     </div>`;
   }).join('');
-  document.getElementById('historyContent').innerHTML=renderVolumeChart()+cards;
+  document.getElementById('historyContent').innerHTML=renderStrengthChart()+renderVolumeChart()+cards;
 }
 
 // ── LIBRARY ───────────────────────────────────────────────────────────────────
@@ -1033,7 +1103,8 @@ function renderLibraryContent(){
     html+=`<button class="btn btn-secondary btn-full" style="margin-top:4px" id="newGroupBtn">+ New Workout Group</button>`;
     html+=`<div class="section-title" style="margin-top:24px">Data</div>
       <div class="data-row">
-        <button class="btn btn-secondary" style="flex:1" onclick="exportData()">⬇ Export</button>
+        <button class="btn btn-secondary" style="flex:1" onclick="exportData()">⬇ JSON</button>
+        <button class="btn btn-secondary" style="flex:1" onclick="exportCSV()">⬇ CSV</button>
         <button class="btn btn-secondary" style="flex:1" onclick="importData()">⬆ Import</button>
       </div>
       <button class="btn btn-ghost btn-full btn-sm" style="margin-top:8px" onclick="restoreProgram()">↺ Restore Recommended Program</button>
@@ -1074,6 +1145,23 @@ function deleteExercise(id){
 }
 
 // ── Export / Import ───────────────────────────────────────────────────────────
+function csvCell(s){ s=String(s); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+function exportCSV(){
+  const rows=[['Date','Workout','Exercise','Set','Weight_kg','Reps','Est1RM_kg']];
+  [...db.sessions].filter(s=>s.finished).sort((a,b)=>a.date<b.date?-1:1).forEach(s=>{
+    const g=getGroup(s.groupId);
+    Object.entries(s.sets).forEach(([exId,sets])=>{
+      const ex=getEx(exId);
+      sets.forEach((st,i)=>rows.push([s.date,csvCell(g?g.name:'Custom'),csvCell(ex?ex.name:exId),i+1,
+        st.w!=null?st.w:'',st.r,st.w!=null&&st.w>0?Math.round(est1RM(st)):'']));
+    });
+  });
+  const blob=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`workout-${getActiveProfile()?.name||'data'}-${todayStr()}.csv`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+}
 function exportData(){
   const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
