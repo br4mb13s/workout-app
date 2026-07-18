@@ -112,6 +112,13 @@
     .plate-chip { background: var(--accent); color: #fff; border-radius: 10px; padding: 8px 13px; font-weight: 700; font-size: .9rem; }
     .plate-msg { color: var(--muted); font-size: .82rem; padding: 4px 0; }
     .plate-total { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 1.5rem; color: var(--text); margin-bottom: 10px; }
+    .warmup { margin-bottom: 8px; }
+    .warmup summary { font-size: .72rem; color: var(--muted); font-weight: 700; cursor: pointer; list-style: none; padding: 3px 0; touch-action: manipulation; }
+    .warmup summary::-webkit-details-marker { display: none; }
+    .warmup[open] summary { color: var(--accent); }
+    .warmup-sets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+    .warmup-set { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; font-size: .74rem; font-weight: 600; color: var(--muted); }
+    .sync-security-note { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: .76rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
     .pb-badge { font-size: .7rem; color: var(--gold); background: rgba(160,120,0,.08); border-radius: 8px; padding: 3px 9px; font-weight: 600; border: 1px solid rgba(160,120,0,.2); }
     .prev-best { font-size: .72rem; color: var(--muted); background: var(--card2); border-radius: 10px; padding: 7px 11px; margin-bottom: 10px; line-height: 1.4; border: 1px solid var(--border); }
     .prev-best strong { color: var(--text); }
@@ -692,6 +699,19 @@ function deloadOn(){ return !!db.deload; }
 function dispWeight(w){ return (deloadOn()&&w!=null) ? roundStep(w*0.9) : w; }
 function toggleDeload(){ db.deload=!db.deload; saveDB(); renderToday(); renderWeek(); }
 
+// ── Warm-up ramp ──────────────────────────────────────────────────────────────
+// Suggested warm-up sets ramping from the empty bar up to the working weight.
+function warmupRamp(workW){
+  const bar=20;
+  if(workW==null||workW<=bar) return [];
+  const out=[{w:bar,r:8}];
+  [[0.55,5],[0.70,3],[0.85,2]].forEach(([pct,r])=>{
+    const w=roundStep(workW*pct);
+    if(w>bar&&w<workW) out.push({w,r});
+  });
+  return out.filter((s,i,a)=>i===0||s.w!==a[i-1].w);
+}
+
 // ── Timer ─────────────────────────────────────────────────────────────────────
 let timerDur=90,timerRem=90,timerIv=null,timerOn=false,elapsedIv=null;
 
@@ -869,6 +889,7 @@ function renderToday() {
     const pb=getPB(cfg.exId);
     const canProgress=earnedProgression(cfg)&&!deloadOn();
     const showPlate=ex.cat==='Barbell';
+    const ramp=(ex.cat==='Barbell'&&!done)?warmupRamp(dispWeight(cfg.targetWeight)):[];
 
     const slots=tgt?tgt:done+1;
     const totalSlots=slots+(done>=slots?1:0);
@@ -881,6 +902,7 @@ function renderToday() {
         <div class="ex-card-right"><div class="set-progress${onTarget?' on-target':''}">${tgt?done+'/'+tgt:done} sets</div></div>
       </div>
       ${(tgtStr||pb||canProgress)?`<div class="badge-row">${tgtStr?`<span class="target-badge">Target: ${tgtStr}</span>`:''} ${pb?`<span class="pb-badge">🏆 PB: ${fmtPB(pb)}</span>`:''} ${canProgress?`<button class="progress-badge" onclick="applyProgression('${cfg.exId}')">↑ Progress to ${nextTargetLabel(cfg)}</button>`:''}</div>`:''}
+      ${ramp.length?`<details class="warmup"><summary>▸ Warm-up ramp</summary><div class="warmup-sets">${ramp.map(s=>`<span class="warmup-set">${s.w}kg × ${s.r}</span>`).join('')}</div></details>`:''}
       ${prevHtml}
       <div class="set-toggles">${togglesHtml}</div>
       <div class="log-row">
@@ -1217,7 +1239,7 @@ function renderSyncSection(){
     <div class="sync-setup-sub">Back up your data and sync between devices using a free GitHub account.</div>
     <button class="btn btn-primary" onclick="openSyncWizard()">Set Up Sync</button>
   </div>
-  <div class="sync-note" style="margin-bottom:20px">Requires a free GitHub account. Your data is stored in a private file — only you can access it.</div>`;
+  <div class="sync-note" style="margin-bottom:20px">Requires a free GitHub account. Your data is stored in a private Gist only you can access. The access token stays on this device — use a Gist-only token and disconnect on any device you no longer use.</div>`;
 }
 
 function openSyncWizard(){
@@ -1234,7 +1256,8 @@ function renderWizardStep1(){
       <span class="step-num">2</span> &nbsp;Scroll to the bottom and tap <strong>Generate token</strong>.<br><br>
       <span class="step-num">3</span> &nbsp;Copy the token it shows you (starts with <strong>ghp_</strong>), then come back here.
     </div>
-    <a class="btn btn-primary btn-full" href="https://github.com/settings/tokens/new?description=Workout+App+Sync&scopes=gist" target="_blank" rel="noopener" style="margin-bottom:12px;text-decoration:none">Open GitHub →</a>
+    <div class="sync-security-note">🔒 This token only grants access to <strong>Gists</strong> — not your code, repos, or account. It's stored only on this device (never sent anywhere but GitHub). For extra safety, set an <strong>expiration</strong> on the token when you create it.</div>
+    <a class="btn btn-primary btn-full" href="https://github.com/settings/tokens/new?description=Workout+App+Sync&scopes=gist&default_expires_at=90" target="_blank" rel="noopener" style="margin-bottom:12px;text-decoration:none">Open GitHub →</a>
     <button class="btn btn-secondary btn-full" style="margin-bottom:8px" onclick="renderWizardStep2()">I have my token →</button>
     <button class="btn btn-ghost btn-full" onclick="closeModal('syncWizardOverlay')">Cancel</button>`;
 }
