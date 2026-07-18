@@ -103,7 +103,22 @@
     .set-progress.on-target { color: var(--green); }
     .badge-row { margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
     .target-badge { font-size: .7rem; color: var(--accent); background: rgba(210,114,79,.1); border-radius: 8px; padding: 3px 9px; font-weight: 600; border: 1px solid rgba(210,114,79,.2); }
-    .progress-badge { font-size: .7rem; color: var(--green); background: rgba(74,140,92,.1); border-radius: 8px; padding: 3px 9px; font-weight: 600; border: 1px solid rgba(74,140,92,.25); }
+    .progress-badge { font-size: .7rem; color: var(--green); background: rgba(74,140,92,.1); border-radius: 8px; padding: 3px 9px; font-weight: 600; border: 1px solid rgba(74,140,92,.25); cursor: pointer; font-family: inherit; touch-action: manipulation; }
+    button.progress-badge:active { opacity: .7; }
+    .plate-btn { flex-shrink: 0; background: var(--card2); border: 1.5px solid var(--border); border-radius: 10px; font-size: 1.05rem; padding: 0 12px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; line-height: 1; }
+    .plate-btn:active { opacity: .7; }
+    .plate-side-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+    .plate-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .plate-chip { background: var(--accent); color: #fff; border-radius: 10px; padding: 8px 13px; font-weight: 700; font-size: .9rem; }
+    .plate-msg { color: var(--muted); font-size: .82rem; padding: 4px 0; }
+    .plate-total { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 1.5rem; color: var(--text); margin-bottom: 10px; }
+    .warmup { margin-bottom: 8px; }
+    .warmup summary { font-size: .72rem; color: var(--muted); font-weight: 700; cursor: pointer; list-style: none; padding: 3px 0; touch-action: manipulation; }
+    .warmup summary::-webkit-details-marker { display: none; }
+    .warmup[open] summary { color: var(--accent); }
+    .warmup-sets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+    .warmup-set { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; font-size: .74rem; font-weight: 600; color: var(--muted); }
+    .sync-security-note { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: .76rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
     .pb-badge { font-size: .7rem; color: var(--gold); background: rgba(160,120,0,.08); border-radius: 8px; padding: 3px 9px; font-weight: 600; border: 1px solid rgba(160,120,0,.2); }
     .prev-best { font-size: .72rem; color: var(--muted); background: var(--card2); border-radius: 10px; padding: 7px 11px; margin-bottom: 10px; line-height: 1.4; border: 1px solid var(--border); }
     .prev-best strong { color: var(--text); }
@@ -156,6 +171,22 @@
 
     .vol-chart-wrap { background: var(--card); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; border: 1px solid var(--border); }
     .vol-chart-title { font-size: .62rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+    .strength-select { width: 100%; margin-bottom: 12px; padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card2); color: var(--text); font-family: inherit; font-weight: 700; font-size: .82rem; }
+    .strength-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .strength-cur { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 2rem; color: var(--text); line-height: 1; }
+    .strength-unit { font-size: .5em; color: var(--muted); font-style: normal; }
+    .strength-delta { font-size: .78rem; font-weight: 700; }
+    .strength-delta.up { color: var(--green); }
+    .strength-delta.down { color: var(--red); }
+    .deload-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-top: 14px; }
+    .deload-title { font-weight: 700; font-size: .95rem; }
+    .deload-sub { font-size: .74rem; color: var(--muted); margin-top: 2px; }
+    .toggle-switch { flex-shrink: 0; width: 48px; height: 28px; border-radius: 999px; border: none; background: var(--border); position: relative; cursor: pointer; touch-action: manipulation; transition: background .2s; }
+    .toggle-switch.on { background: var(--accent); }
+    .toggle-knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+    .toggle-switch.on .toggle-knob { transform: translateX(20px); }
+    .deload-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(160,120,0,.12); border: 1px solid rgba(160,120,0,.3); color: var(--gold); border-radius: 12px; padding: 10px 14px; font-size: .82rem; font-weight: 700; margin-bottom: 12px; }
+    .deload-banner button { background: var(--gold); color: #fff; border: none; border-radius: 8px; padding: 5px 12px; font-weight: 700; font-size: .76rem; cursor: pointer; touch-action: manipulation; font-family: inherit; }
 
     .lib-tabs { display: flex; background: var(--card2); border-radius: 12px; padding: 4px; margin-bottom: 16px; border: 1px solid var(--border); gap: 4px; }
     .lib-tab { flex: 1; text-align: center; padding: 8px; font-size: .82rem; font-weight: 700; border-radius: 9px; cursor: pointer; color: var(--muted); touch-action: manipulation; border: none; background: none; font-family: inherit; transition: all .15s; }
@@ -364,6 +395,19 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="plateCalcOverlay" onclick="overlayClose(event,'plateCalcOverlay')">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Plate Calculator</div>
+      <label class="modal-label">Total weight (kg)</label>
+      <input class="modal-input" id="plateTarget" type="number" min="0" step="1.25" placeholder="e.g. 80" oninput="renderPlateCalc()" />
+      <label class="modal-label">Bar weight</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px" id="plateBarBtns"></div>
+      <div id="plateResult"></div>
+      <button class="btn btn-ghost btn-full" style="margin-top:14px" onclick="closeModal('plateCalcOverlay')">Close</button>
+    </div>
+  </div>
+
   <div class="modal-overlay" id="profileOverlay" onclick="overlayClose(event,'profileOverlay')">
     <div class="modal">
       <div class="modal-handle"></div>
@@ -379,7 +423,7 @@
 </div>
 <script>
 const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const CATS = ['Barbell','Dumbbell','Machine','Bar','Bag','Other'];
+const CATS = ['Barbell','Dumbbell','Machine','Bar','Bag','Core','Other'];
 const ARC_LEN = 2 * Math.PI * 50;
 
 const DEFAULT_EXERCISES = [
@@ -398,16 +442,20 @@ const DEFAULT_EXERCISES = [
   {id:'e25',name:'Pull Ups',cat:'Bar'},{id:'e26',name:'Dips',cat:'Bar'},
   {id:'e27',name:'Taekwondo Kick Session',cat:'Bag'},{id:'e28',name:'Heavy Bag Rounds',cat:'Bag'},
   {id:'e29',name:'Pad Work',cat:'Bag'},
+  {id:'e30',name:'Face Pull',cat:'Machine'},{id:'e31',name:'Hip Thrust',cat:'Barbell'},
+  {id:'e32',name:'Calf Raise',cat:'Machine'},{id:'e33',name:'Hanging Leg Raise',cat:'Core'},
+  {id:'e34',name:'Incline Dumbbell Press',cat:'Dumbbell'},{id:'e35',name:'Hammer Curl',cat:'Dumbbell'},
 ];
 
 const DEFAULT_GROUPS = [
   { id:'g-bench', name:'Bench Day', exercises:[
     {exId:'e4', targetSets:5,targetReps:5, targetWeight:70, restSeconds:180},
-    {exId:'e10',targetSets:3,targetReps:10,targetWeight:22, restSeconds:90},
+    {exId:'e34',targetSets:3,targetReps:10,targetWeight:20, restSeconds:90},
+    {exId:'e10',targetSets:4,targetReps:10,targetWeight:22, restSeconds:90},
     {exId:'e15',targetSets:3,targetReps:12,targetWeight:12, restSeconds:90},
     {exId:'e22',targetSets:3,targetReps:12,targetWeight:20, restSeconds:60},
     {exId:'e11',targetSets:3,targetReps:12,targetWeight:12, restSeconds:60},
-    {exId:'e9', targetSets:3,targetReps:10,targetWeight:20, restSeconds:90},
+    {exId:'e33',targetSets:3,targetReps:12,targetWeight:null,restSeconds:60},
   ]},
   { id:'g-squat', name:'Back Squat Day', exercises:[
     {exId:'e1', targetSets:5,targetReps:5, targetWeight:60, restSeconds:240},
@@ -415,26 +463,28 @@ const DEFAULT_GROUPS = [
     {exId:'e16',targetSets:3,targetReps:10,targetWeight:80, restSeconds:90},
     {exId:'e20',targetSets:3,targetReps:12,targetWeight:30, restSeconds:60},
     {exId:'e13',targetSets:3,targetReps:12,targetWeight:20, restSeconds:60},
+    {exId:'e32',targetSets:4,targetReps:12,targetWeight:40, restSeconds:45},
   ]},
   { id:'g-chinup', name:'Chin Up Day', exercises:[
     {exId:'e24',targetSets:4,targetReps:8, targetWeight:null,restSeconds:120},
-    {exId:'e17',targetSets:3,targetReps:10,targetWeight:40, restSeconds:90},
+    {exId:'e17',targetSets:4,targetReps:10,targetWeight:40, restSeconds:90},
     {exId:'e6', targetSets:3,targetReps:8, targetWeight:50, restSeconds:120},
     {exId:'e18',targetSets:3,targetReps:12,targetWeight:40, restSeconds:90},
-    {exId:'e11',targetSets:3,targetReps:12,targetWeight:12, restSeconds:60},
+    {exId:'e35',targetSets:3,targetReps:12,targetWeight:12, restSeconds:60},
     {exId:'e12',targetSets:3,targetReps:12,targetWeight:8,  restSeconds:60},
   ]},
   { id:'g-deadlift', name:'Deadlift Day', exercises:[
     {exId:'e3', targetSets:3,targetReps:5, targetWeight:80, restSeconds:300},
-    {exId:'e7', targetSets:3,targetReps:8, targetWeight:50, restSeconds:120},
     {exId:'e6', targetSets:3,targetReps:8, targetWeight:50, restSeconds:120},
     {exId:'e18',targetSets:3,targetReps:12,targetWeight:40, restSeconds:90},
     {exId:'e5', targetSets:3,targetReps:8, targetWeight:40, restSeconds:90},
+    {exId:'e30',targetSets:3,targetReps:15,targetWeight:15, restSeconds:45},
+    {exId:'e33',targetSets:3,targetReps:12,targetWeight:null,restSeconds:60},
   ]},
   { id:'g-frontsquat', name:'Front Squat Day', exercises:[
     {exId:'e2', targetSets:4,targetReps:4, targetWeight:50, restSeconds:240},
+    {exId:'e31',targetSets:3,targetReps:10,targetWeight:60, restSeconds:90},
     {exId:'e21',targetSets:3,targetReps:12,targetWeight:30, restSeconds:60},
-    {exId:'e16',targetSets:3,targetReps:10,targetWeight:80, restSeconds:90},
     {exId:'e14',targetSets:3,targetReps:10,targetWeight:16, restSeconds:60},
     {exId:'e26',targetSets:3,targetReps:10,targetWeight:null,restSeconds:90},
   ]},
@@ -445,7 +495,7 @@ const DEFAULT_GROUPS = [
   ]},
 ];
 
-const DEFAULT_SCHEDULE = {0:null,1:'g-bench',2:'g-squat',3:null,4:'g-deadlift',5:'g-tkd',6:null};
+const DEFAULT_SCHEDULE = {0:null,1:'g-bench',2:'g-squat',3:'g-chinup',4:'g-deadlift',5:'g-tkd',6:null};
 
 // ── Profiles ──────────────────────────────────────────────────────────────────
 function initProfiles() {
@@ -537,7 +587,22 @@ function loadDB() {
     return g;
   });
   if (!db.schedule) { db.schedule = {...DEFAULT_SCHEDULE}; dirty = true; }
+  // Additive migration: pull in any new default library exercises without
+  // touching the user's own exercises, groups, schedule or history.
+  const have = new Set((db.exercises||[]).map(e=>e.id));
+  DEFAULT_EXERCISES.forEach(e=>{ if(!have.has(e.id)){ (db.exercises=db.exercises||[]).push(clone(e)); dirty=true; } });
   if (dirty) saveDB(true);
+}
+// User-initiated: reset workout days + weekly schedule to the recommended
+// program. Keeps logged history and custom exercises; overwrites group edits.
+function restoreProgram(){
+  if(!confirm('Reset your workout days and weekly schedule to the recommended program?\n\nYour logged history and custom exercises are kept. Any edits you made to workout groups or the schedule will be replaced.')) return;
+  db.groups = clone(DEFAULT_GROUPS);
+  db.schedule = {...DEFAULT_SCHEDULE};
+  const have = new Set(db.exercises.map(e=>e.id));
+  DEFAULT_EXERCISES.forEach(e=>{ if(!have.has(e.id)) db.exercises.push(clone(e)); });
+  saveDB(); renderLibraryContent(); renderToday();
+  alert('Recommended program restored.');
 }
 function saveDB(skipSync) {
   localStorage.setItem(dbKey(), JSON.stringify(db));
@@ -599,6 +664,54 @@ function checkProgressReady(exId,targetSets) {
   return past.slice(-2).length>=2;
 }
 
+// ── Progression ─────────────────────────────────────────────────────────────
+const PROGRESSION_STEP=2.5; // kg added when all target sets/reps are hit
+// Earned when the most recent finished session hit every target set at or above
+// the target reps and weight — i.e. you've earned the next jump.
+function earnedProgression(cfg){
+  if(!cfg||!cfg.targetSets) return false;
+  const last=[...db.sessions].reverse().find(s=>s.finished&&(s.sets[cfg.exId]||[]).length>0);
+  if(!last) return false;
+  const sets=last.sets[cfg.exId];
+  if(sets.length<cfg.targetSets) return false;
+  return sets.slice(0,cfg.targetSets).every(st=>st.r>=cfg.targetReps&&(cfg.targetWeight==null||(st.w||0)>=cfg.targetWeight));
+}
+function nextTargetLabel(cfg){
+  return cfg.targetWeight!=null ? (cfg.targetWeight+PROGRESSION_STEP)+'kg' : ((cfg.targetReps||0)+1)+' reps';
+}
+// Bump the group template so the new target carries to future sessions.
+function applyProgression(exId){
+  const s=getActiveSession(); if(!s) return;
+  const g=getGroup(s.groupId);
+  const cfg=g?.exercises?.find(c=>c.exId===exId); if(!cfg) return;
+  if(cfg.targetWeight==null) cfg.targetReps=(cfg.targetReps||0)+1;
+  else cfg.targetWeight=Math.round((cfg.targetWeight+PROGRESSION_STEP)*100)/100;
+  saveDB(); renderToday();
+}
+
+// ── Estimated 1RM (Epley) ─────────────────────────────────────────────────────
+function est1RM(st){ return (st&&st.w!=null&&st.w>0) ? st.w*(1+st.r/30) : 0; }
+function bestE1RM(sess,exId){ return Math.max(0,...(sess.sets[exId]||[]).map(est1RM)); }
+
+// ── Deload week ───────────────────────────────────────────────────────────────
+function roundStep(x){ return Math.round(x/2.5)*2.5; }
+function deloadOn(){ return !!db.deload; }
+function dispWeight(w){ return (deloadOn()&&w!=null) ? roundStep(w*0.9) : w; }
+function toggleDeload(){ db.deload=!db.deload; saveDB(); renderToday(); renderWeek(); }
+
+// ── Warm-up ramp ──────────────────────────────────────────────────────────────
+// Suggested warm-up sets ramping from the empty bar up to the working weight.
+function warmupRamp(workW){
+  const bar=20;
+  if(workW==null||workW<=bar) return [];
+  const out=[{w:bar,r:8}];
+  [[0.55,5],[0.70,3],[0.85,2]].forEach(([pct,r])=>{
+    const w=roundStep(workW*pct);
+    if(w>bar&&w<workW) out.push({w,r});
+  });
+  return out.filter((s,i,a)=>i===0||s.w!==a[i-1].w);
+}
+
 // ── Timer ─────────────────────────────────────────────────────────────────────
 let timerDur=90,timerRem=90,timerIv=null,timerOn=false,elapsedIv=null;
 
@@ -627,15 +740,18 @@ function updateElapsed() {
   el.textContent=(s&&s.startTs)?fmtElapsed(Date.now()-s.startTs):'—';
 }
 function toggleTimer() {
-  if(timerOn){clearInterval(timerIv);timerOn=false;}
+  if(timerOn){clearInterval(timerIv);timerOn=false;releaseWakeLock();}
   else {
     if(timerRem===0) timerRem=timerDur;
     timerOn=true;
+    requestWakeLock();
     timerIv=setInterval(()=>{
       timerRem--; updateTimerUI();
       if(timerRem<=0){
         clearInterval(timerIv);timerOn=false;timerRem=0;
         if('vibrate' in navigator) navigator.vibrate([200,100,200]);
+        beep();
+        releaseWakeLock();
         updateTimerUI();
         setTimeout(()=>{timerRem=timerDur;updateTimerUI();},1500);
       }
@@ -644,7 +760,32 @@ function toggleTimer() {
   updateTimerUI();
 }
 function adjustTimer(delta){timerRem=Math.max(5,timerRem+delta);if(timerRem>timerDur)timerDur=timerRem;updateTimerUI();}
-function skipTimer(){clearInterval(timerIv);timerOn=false;timerRem=timerDur;updateTimerUI();}
+function skipTimer(){clearInterval(timerIv);timerOn=false;timerRem=timerDur;releaseWakeLock();updateTimerUI();}
+
+// ── Rest-timer alerts (sound + keep screen awake) ─────────────────────────────
+let audioCtx=null, wakeLock=null;
+function beep(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    const t=audioCtx.currentTime;
+    [0,0.18].forEach(off=>{                 // two short pips
+      const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+      o.type='sine'; o.frequency.value=880;
+      g.gain.setValueAtTime(0.0001,t+off);
+      g.gain.exponentialRampToValueAtTime(0.3,t+off+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+off+0.14);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t+off); o.stop(t+off+0.15);
+    });
+  }catch{}
+}
+async function requestWakeLock(){
+  try{ if('wakeLock' in navigator && !wakeLock){ wakeLock=await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release',()=>{wakeLock=null;}); } }catch{}
+}
+function releaseWakeLock(){ try{ if(wakeLock) wakeLock.release(); }catch{} wakeLock=null; }
+// Wake locks drop when the tab is backgrounded — re-acquire on return if resting.
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&timerOn) requestWakeLock(); });
 function startRest(duration){if(duration)timerDur=duration;clearInterval(timerIv);timerOn=false;timerRem=timerDur;toggleTimer();}
 
 // ── Dark mode ─────────────────────────────────────────────────────────────────
@@ -710,6 +851,7 @@ function renderToday() {
   updateTimerUI();
 
   let html=renderTodayActivity(todayDone);
+  if(deloadOn()) html+=`<div class="deload-banner"><span>🪶 Deload week — targets reduced 10%</span><button onclick="toggleDeload()">End</button></div>`;
 
   if(!session){
     const scheduled=scheduledId?getGroup(scheduledId):null;
@@ -739,13 +881,15 @@ function renderToday() {
     const restLabel=restSecs>=60?Math.floor(restSecs/60)+'m'+(restSecs%60?restSecs%60+'s':''):restSecs+'s';
 
     let tgtStr='';
-    if(cfg.targetSets){tgtStr=`${cfg.targetSets} × ${cfg.targetReps}`;tgtStr+=cfg.targetWeight!=null?` @ ${cfg.targetWeight}kg`:' BW';}
+    if(cfg.targetSets){tgtStr=`${cfg.targetSets} × ${cfg.targetReps}`;tgtStr+=cfg.targetWeight!=null?` @ ${dispWeight(cfg.targetWeight)}kg`:' BW';}
 
     const prev=getPrevBest(cfg.exId);
     const prevHtml=prev?`<div class="prev-best">Last (${fmtDate(prev.date)}): <strong>${(prev.sets[cfg.exId]||[]).map(fmtSet).join(' · ')}</strong></div>`:'';
 
     const pb=getPB(cfg.exId);
-    const progressReady=checkProgressReady(cfg.exId,cfg.targetSets);
+    const canProgress=earnedProgression(cfg)&&!deloadOn();
+    const showPlate=ex.cat==='Barbell';
+    const ramp=(ex.cat==='Barbell'&&!done)?warmupRamp(dispWeight(cfg.targetWeight)):[];
 
     const slots=tgt?tgt:done+1;
     const totalSlots=slots+(done>=slots?1:0);
@@ -757,13 +901,15 @@ function renderToday() {
         <div class="ex-card-info"><div class="ex-name">${ex.name}</div><div class="ex-cat">${ex.cat}</div></div>
         <div class="ex-card-right"><div class="set-progress${onTarget?' on-target':''}">${tgt?done+'/'+tgt:done} sets</div></div>
       </div>
-      ${(tgtStr||pb||progressReady)?`<div class="badge-row">${tgtStr?`<span class="target-badge">Target: ${tgtStr}</span>`:''} ${pb?`<span class="pb-badge">🏆 PB: ${fmtPB(pb)}</span>`:''} ${progressReady?`<span class="progress-badge">↑ Ready to progress?</span>`:''}</div>`:''}
+      ${(tgtStr||pb||canProgress)?`<div class="badge-row">${tgtStr?`<span class="target-badge">Target: ${tgtStr}</span>`:''} ${pb?`<span class="pb-badge">🏆 PB: ${fmtPB(pb)}</span>`:''} ${canProgress?`<button class="progress-badge" onclick="applyProgression('${cfg.exId}')">↑ Progress to ${nextTargetLabel(cfg)}</button>`:''}</div>`:''}
+      ${ramp.length?`<details class="warmup"><summary>▸ Warm-up ramp</summary><div class="warmup-sets">${ramp.map(s=>`<span class="warmup-set">${s.w}kg × ${s.r}</span>`).join('')}</div></details>`:''}
       ${prevHtml}
       <div class="set-toggles">${togglesHtml}</div>
       <div class="log-row">
-        <input type="number" id="w-${cfg.exId}" placeholder="${isBW?'BW':cfg.targetWeight}" min="0" step="2.5" value="${cfg.targetWeight!=null?cfg.targetWeight:''}"/>
+        <input type="number" id="w-${cfg.exId}" placeholder="${isBW?'BW':dispWeight(cfg.targetWeight)}" min="0" step="2.5" value="${cfg.targetWeight!=null?dispWeight(cfg.targetWeight):''}"/>
         <span class="log-sep">×</span>
         <input type="number" id="r-${cfg.exId}" placeholder="${cfg.targetReps||'reps'}" min="1" step="1" value="${cfg.targetReps||''}"/>
+        ${showPlate?`<button class="plate-btn" onclick="openPlateCalcFor('${cfg.exId}')" title="Plate calculator">🧮</button>`:''}
       </div>
       ${isBW?'<div class="bw-hint">Leave weight blank to log as bodyweight</div>':''}
       <button class="rest-trigger" onclick="startRest(${restSecs})">⏱ Rest ${restLabel}</button>
@@ -849,7 +995,7 @@ function refreshCard(exId){
 // ── WEEK ──────────────────────────────────────────────────────────────────────
 function renderWeek(){
   const dow=todayDow();
-  document.getElementById('weekContent').innerHTML=DAYS.map((day,i)=>{
+  const days=DAYS.map((day,i)=>{
     const g=db.schedule[i]?getGroup(db.schedule[i]):null;
     return `<div class="day-row${i===dow?' today':''}" onclick="openGroupPicker('week-${i}')">
       <div class="day-name-wrap"><div class="day-name">${day}</div>${i===dow?'<div class="today-badge">Today</div>':''}</div>
@@ -857,9 +1003,52 @@ function renderWeek(){
       <div class="day-chevron">›</div>
     </div>`;
   }).join('');
+  const deload=`<div class="deload-row">
+    <div><div class="deload-title">Deload week</div><div class="deload-sub">Show all targets at 90% for recovery</div></div>
+    <button class="toggle-switch${deloadOn()?' on':''}" onclick="toggleDeload()" aria-label="Toggle deload week"><span class="toggle-knob"></span></button>
+  </div>`;
+  document.getElementById('weekContent').innerHTML=days+deload;
 }
 
 // ── HISTORY ───────────────────────────────────────────────────────────────────
+let strengthExId=null;
+function weightedExIds(){
+  const ids=new Set();
+  db.sessions.filter(s=>s.finished).forEach(s=>Object.entries(s.sets).forEach(([exId,sets])=>{
+    if(sets.some(st=>st.w!=null&&st.w>0)) ids.add(exId);
+  }));
+  return [...ids].filter(id=>getEx(id));
+}
+function renderStrengthChart(){
+  const ids=weightedExIds();
+  if(!ids.length) return '';
+  if(!strengthExId||!ids.includes(strengthExId)){
+    strengthExId=ids.map(id=>({id,n:db.sessions.filter(s=>s.finished&&bestE1RM(s,id)>0).length}))
+      .sort((a,b)=>b.n-a.n)[0].id;
+  }
+  const options=ids.map(id=>`<option value="${id}"${id===strengthExId?' selected':''}>${getEx(id).name}</option>`).join('');
+  const selector=`<select class="strength-select" onchange="strengthExId=this.value;renderHistory()">${options}</select>`;
+  const pts=db.sessions.filter(s=>s.finished&&bestE1RM(s,strengthExId)>0)
+    .map(s=>({date:s.date,v:Math.round(bestE1RM(s,strengthExId))}))
+    .sort((a,b)=>a.date<b.date?-1:1);
+  if(!pts.length) return `<div class="vol-chart-wrap"><div class="vol-chart-title">Estimated 1RM</div>${selector}<div class="plate-msg">No weighted sets yet.</div></div>`;
+  const W=280,H=70,PAD=8;
+  const vals=pts.map(p=>p.v),min=Math.min(...vals),max=Math.max(...vals),range=(max-min)||1;
+  const xStep=pts.length>1?(W-PAD*2)/(pts.length-1):0;
+  const xy=pts.map((p,i)=>({x:PAD+i*xStep,y:PAD+(H-PAD*2)*(1-(p.v-min)/range),v:p.v}));
+  const line=xy.map((p,i)=>`${i?'L':'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const dots=xy.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.5" fill="var(--accent)"/>`).join('');
+  const delta=pts[pts.length-1].v-pts[0].v;
+  const deltaStr=pts.length>1?`<span class="strength-delta ${delta>=0?'up':'down'}">${delta>=0?'▲':'▼'} ${Math.abs(delta)}kg</span>`:'';
+  return `<div class="vol-chart-wrap">
+    <div class="vol-chart-title">Estimated 1RM — Epley formula</div>
+    ${selector}
+    <div class="strength-head"><span class="strength-cur">${pts[pts.length-1].v}<span class="strength-unit"> kg</span></span> ${deltaStr}</div>
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;overflow:visible">
+      <path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${dots}
+    </svg>
+  </div>`;
+}
 function renderVolumeChart(){
   const now=new Date();
   const mo=now.getDay()===0?6:now.getDay()-1;
@@ -907,7 +1096,7 @@ function renderHistory(){
       <div class="session-body">${exRows||'<span style="color:var(--muted);font-size:.8rem">No sets logged</span>'}${s.notes?`<div class="session-note">"${s.notes}"</div>`:''}</div>
     </div>`;
   }).join('');
-  document.getElementById('historyContent').innerHTML=renderVolumeChart()+cards;
+  document.getElementById('historyContent').innerHTML=renderStrengthChart()+renderVolumeChart()+cards;
 }
 
 // ── LIBRARY ───────────────────────────────────────────────────────────────────
@@ -936,9 +1125,11 @@ function renderLibraryContent(){
     html+=`<button class="btn btn-secondary btn-full" style="margin-top:4px" id="newGroupBtn">+ New Workout Group</button>`;
     html+=`<div class="section-title" style="margin-top:24px">Data</div>
       <div class="data-row">
-        <button class="btn btn-secondary" style="flex:1" onclick="exportData()">⬇ Export</button>
+        <button class="btn btn-secondary" style="flex:1" onclick="exportData()">⬇ JSON</button>
+        <button class="btn btn-secondary" style="flex:1" onclick="exportCSV()">⬇ CSV</button>
         <button class="btn btn-secondary" style="flex:1" onclick="importData()">⬆ Import</button>
       </div>
+      <button class="btn btn-ghost btn-full btn-sm" style="margin-top:8px" onclick="restoreProgram()">↺ Restore Recommended Program</button>
       <div class="section-title" style="margin-top:20px">Cloud Sync</div>
       ${renderSyncSection()}
       `;
@@ -976,6 +1167,23 @@ function deleteExercise(id){
 }
 
 // ── Export / Import ───────────────────────────────────────────────────────────
+function csvCell(s){ s=String(s); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+function exportCSV(){
+  const rows=[['Date','Workout','Exercise','Set','Weight_kg','Reps','Est1RM_kg']];
+  [...db.sessions].filter(s=>s.finished).sort((a,b)=>a.date<b.date?-1:1).forEach(s=>{
+    const g=getGroup(s.groupId);
+    Object.entries(s.sets).forEach(([exId,sets])=>{
+      const ex=getEx(exId);
+      sets.forEach((st,i)=>rows.push([s.date,csvCell(g?g.name:'Custom'),csvCell(ex?ex.name:exId),i+1,
+        st.w!=null?st.w:'',st.r,st.w!=null&&st.w>0?Math.round(est1RM(st)):'']));
+    });
+  });
+  const blob=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`workout-${getActiveProfile()?.name||'data'}-${todayStr()}.csv`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+}
 function exportData(){
   const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -1031,7 +1239,7 @@ function renderSyncSection(){
     <div class="sync-setup-sub">Back up your data and sync between devices using a free GitHub account.</div>
     <button class="btn btn-primary" onclick="openSyncWizard()">Set Up Sync</button>
   </div>
-  <div class="sync-note" style="margin-bottom:20px">Requires a free GitHub account. Your data is stored in a private file — only you can access it.</div>`;
+  <div class="sync-note" style="margin-bottom:20px">Requires a free GitHub account. Your data is stored in a private Gist only you can access. The access token stays on this device — use a Gist-only token and disconnect on any device you no longer use.</div>`;
 }
 
 function openSyncWizard(){
@@ -1048,7 +1256,8 @@ function renderWizardStep1(){
       <span class="step-num">2</span> &nbsp;Scroll to the bottom and tap <strong>Generate token</strong>.<br><br>
       <span class="step-num">3</span> &nbsp;Copy the token it shows you (starts with <strong>ghp_</strong>), then come back here.
     </div>
-    <a class="btn btn-primary btn-full" href="https://github.com/settings/tokens/new?description=Workout+App+Sync&scopes=gist" target="_blank" rel="noopener" style="margin-bottom:12px;text-decoration:none">Open GitHub →</a>
+    <div class="sync-security-note">🔒 This token only grants access to <strong>Gists</strong> — not your code, repos, or account. It's stored only on this device (never sent anywhere but GitHub). For extra safety, set an <strong>expiration</strong> on the token when you create it.</div>
+    <a class="btn btn-primary btn-full" href="https://github.com/settings/tokens/new?description=Workout+App+Sync&scopes=gist&default_expires_at=90" target="_blank" rel="noopener" style="margin-bottom:12px;text-decoration:none">Open GitHub →</a>
     <button class="btn btn-secondary btn-full" style="margin-bottom:8px" onclick="renderWizardStep2()">I have my token →</button>
     <button class="btn btn-ghost btn-full" onclick="closeModal('syncWizardOverlay')">Cancel</button>`;
 }
@@ -1246,6 +1455,36 @@ function assignGroup(groupId){
 // ── MODALS ────────────────────────────────────────────────────────────────────
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 function overlayClose(e,id){if(e.target===e.currentTarget)closeModal(id);}
+
+// ── Plate calculator ──────────────────────────────────────────────────────────
+const PLATES=[25,20,15,10,5,2.5,1.25];   // kg plates available per side
+const BAR_WEIGHTS=[20,15,10,0];
+let plateBar=parseFloat(localStorage.getItem('wapp_bar'))||20;
+function openPlateCalcFor(exId){
+  const w=parseFloat(document.getElementById('w-'+exId)?.value);
+  document.getElementById('plateTarget').value=isNaN(w)?'':w;
+  renderPlateBarBtns(); renderPlateCalc();
+  document.getElementById('plateCalcOverlay').classList.add('open');
+}
+function selectBar(w){plateBar=w;localStorage.setItem('wapp_bar',w);renderPlateBarBtns();renderPlateCalc();}
+function renderPlateBarBtns(){
+  document.getElementById('plateBarBtns').innerHTML=BAR_WEIGHTS.map(w=>
+    `<button class="preset${w===plateBar?' active':''}" onclick="selectBar(${w})">${w?w+'kg':'None'}</button>`).join('');
+}
+function renderPlateCalc(){
+  const res=document.getElementById('plateResult');
+  const total=parseFloat(document.getElementById('plateTarget').value);
+  if(isNaN(total)){res.innerHTML='<div class="plate-msg">Enter a target weight.</div>';return;}
+  if(total<plateBar){res.innerHTML=`<div class="plate-msg">That's less than the bar (${plateBar}kg).</div>`;return;}
+  let rem=Math.round(((total-plateBar)/2)*100)/100;   // per side
+  const counts={};
+  PLATES.forEach(p=>{ while(rem>=p-1e-9){counts[p]=(counts[p]||0)+1;rem=Math.round((rem-p)*100)/100;} });
+  const chips=Object.keys(counts).sort((a,b)=>b-a).map(p=>`<span class="plate-chip">${counts[p]} × ${p}</span>`).join('');
+  let html=`<div class="plate-total">${total}kg total</div><div class="plate-side-label">Load per side · ${plateBar}kg bar</div>`;
+  html+=`<div class="plate-chips">${Object.keys(counts).length?chips:'<span class="plate-msg">Just the bar — no plates.</span>'}</div>`;
+  if(rem>0.01) html+=`<div class="plate-msg">⚠ ${rem}kg per side can't be made with standard plates.</div>`;
+  res.innerHTML=html;
+}
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
 initProfiles();
