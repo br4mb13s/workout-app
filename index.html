@@ -445,6 +445,10 @@ const DEFAULT_EXERCISES = [
   {id:'e30',name:'Face Pull',cat:'Machine'},{id:'e31',name:'Hip Thrust',cat:'Barbell'},
   {id:'e32',name:'Calf Raise',cat:'Machine'},{id:'e33',name:'Hanging Leg Raise',cat:'Core'},
   {id:'e34',name:'Incline Dumbbell Press',cat:'Dumbbell'},{id:'e35',name:'Hammer Curl',cat:'Dumbbell'},
+  // Muscle-up progression
+  {id:'e36',name:'Explosive Chest-to-Bar Pull Ups',cat:'Bar'},{id:'e37',name:'Muscle Up Negatives (5s)',cat:'Bar'},
+  {id:'e38',name:'Straight Bar Dips',cat:'Bar'},{id:'e39',name:'False Grip Hang (sec)',cat:'Bar'},
+  {id:'e40',name:'Low Bar Transition Drill',cat:'Bar'},{id:'e41',name:'Muscle Up Attempts',cat:'Bar'},
 ];
 
 const DEFAULT_GROUPS = [
@@ -493,9 +497,20 @@ const DEFAULT_GROUPS = [
     {exId:'e28',targetSets:3,targetReps:3,targetWeight:null,restSeconds:60},
     {exId:'e29',targetSets:3,targetReps:3,targetWeight:null,restSeconds:60},
   ]},
+  // Builds pulling power above the bar, the transition and the press-out.
+  // Muscle Up Attempts go first while fresh; log 0 reps until the first one lands.
+  { id:'g-muscleup', name:'Muscle Up Day', exercises:[
+    {exId:'e41',targetSets:3,targetReps:1, targetWeight:null,restSeconds:180},
+    {exId:'e36',targetSets:5,targetReps:5, targetWeight:null,restSeconds:150},
+    {exId:'e37',targetSets:4,targetReps:3, targetWeight:null,restSeconds:120},
+    {exId:'e40',targetSets:3,targetReps:6, targetWeight:null,restSeconds:90},
+    {exId:'e38',targetSets:4,targetReps:8, targetWeight:null,restSeconds:90},
+    {exId:'e39',targetSets:3,targetReps:20,targetWeight:null,restSeconds:60},
+    {exId:'e33',targetSets:3,targetReps:10,targetWeight:null,restSeconds:60},
+  ]},
 ];
 
-const DEFAULT_SCHEDULE = {0:null,1:'g-bench',2:'g-squat',3:'g-chinup',4:'g-deadlift',5:'g-tkd',6:null};
+const DEFAULT_SCHEDULE = {0:null,1:'g-bench',2:'g-squat',3:'g-chinup',4:'g-deadlift',5:'g-tkd',6:'g-muscleup'};
 
 // ── Profiles ──────────────────────────────────────────────────────────────────
 function initProfiles() {
@@ -575,7 +590,7 @@ let db;
 function loadDB() {
   try { db = JSON.parse(localStorage.getItem(dbKey()) || 'null'); } catch { db = null; }
   if (!db) {
-    db = {exercises:clone(DEFAULT_EXERCISES), groups:clone(DEFAULT_GROUPS), schedule:{...DEFAULT_SCHEDULE}, sessions:[]};
+    db = {exercises:clone(DEFAULT_EXERCISES), groups:clone(DEFAULT_GROUPS), schedule:{...DEFAULT_SCHEDULE}, sessions:[], seededMuscleUp:true};
     saveDB(true); return;
   }
   let dirty = false;
@@ -591,6 +606,13 @@ function loadDB() {
   // touching the user's own exercises, groups, schedule or history.
   const have = new Set((db.exercises||[]).map(e=>e.id));
   DEFAULT_EXERCISES.forEach(e=>{ if(!have.has(e.id)){ (db.exercises=db.exercises||[]).push(clone(e)); dirty=true; } });
+  // One-time: add the Muscle Up Day and slot it into Saturday if that's free.
+  // Flagged so it isn't re-added if the user later deletes it.
+  if (!db.seededMuscleUp) {
+    if (!getGroup('g-muscleup')) db.groups.push(clone(DEFAULT_GROUPS.find(g=>g.id==='g-muscleup')));
+    if (!db.schedule[6]) db.schedule[6] = 'g-muscleup';
+    db.seededMuscleUp = true; dirty = true;
+  }
   if (dirty) saveDB(true);
 }
 // User-initiated: reset workout days + weekly schedule to the recommended
